@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backups - do not commit
+/migration-backup-20261213/
+/source-backup-before-webp/
+/public/images-backup/
+
+# Local contact sheets
+/public/hutton-bobby-contact-sheet.html
+/public/peony-contact-sheet.html
+
+# Local contact sheets
+/scripts/contact-sheets/
+
+# Backup and failed-attempt files
+*.backup
+*.backup-*
+*.failed-attempt

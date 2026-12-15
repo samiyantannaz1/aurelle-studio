@@ -1,0 +1,153 @@
+
+{
+  "header": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "portfolio": "PORTFOLIO",
+    "contact": "CONTACT",
+    "switchToPersian": "Switch to Persian",
+    "switchToEnglish": "Switch to English",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "persian": "PERSIAN (FA)",
+    "english": "ENGLISH (EN)"
+  },
+  "footer": {
+    "credit": "Designed & Developed by",
+    "copyright": "© 2026 Aurelle Studio. All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "AURELLE STUDIO",
+      "titleFirst": "Timeless",
+      "titleSecond": "Love Stories",
+      "button": "EXPLORE OUR WORK"
+    },
+    "videoStatement": {
+      "titleFirst": "ADVENTURE, PURPOSE,",
+      "titleSecond": "SOUL",
+      "connector": "and",
+      "description": "Aurelle Studio is on a quest for photography with meaning, images that capture fleeting moments, and oft-forgotten details with a devotion to its craft, client experience, and creating impact."
+    },
+    "gallery": {
+      "eyebrow": "THE STUDIO",
+      "titleFirst": "MASTERFUL PHOTOGRAPHY",
+      "connector": "in",
+      "titleSecond": "SPECTACULAR",
+      "titleThird": "DESTINATIONS",
+      "description": "From the islands of the Maldives, to the Serengeti bush, to the rolling hills of the Irish countryside, Aurelle Studio has traversed the globe shooting exclusive destination weddings and fashion editorials.",
+      "button": "DISCOVER THE STUDIO"
+    },
+    "about": {
+      "eyebrow": "ABOUT THE STUDIO",
+      "intro": "Aurelle Studio draws on an editorial approach to photography, creating imagery that is",
+      "titleFirst": "boldly natural,",
+      "titleSecond": "graceful, honest,",
+      "titleThird": "entirely captivating.",
+      "and": "and",
+      "button": "READ MORE"
+    },
+    "statement": {
+      "line1": "Discover",
+      "line2": "images",
+      "line3": "without a shelf life,",
+      "line4": "moments",
+      "line5": "frozen in time.",
+      "description": "You’re adventurers, explorers, and seekers. You’re searching for something more—something bigger, deeper, and more beautiful than you’ve seen before. In a sea of stunning, Instagram-worthy imagery, you want an experience and work with substance, depth, and story.",
+      "emphasis": "You want photography as unique as you are — one-of-a-kind images captured with soul."
+    },
+    "portfolio": {
+      "eyebrow": "SIGNATURE WORK",
+      "title": "PORTFOLIO",
+      "weddings": "WEDDINGS",
+      "portraits": "PORTRAITS",
+      "editorial": "EDITORIAL",
+      "button": "VIEW FULL PORTFOLIO"
+    },
+    "featured": {
+      "heading": "SELECTED LOVE STORIES",
+      "description": "A COLLECTION OF UNFORGETTABLE CELEBRATIONS",
+      "eyebrow": "FEATURED GALLERY",
+      "maldivesSubtitle": "An Intimate Celebration in the Maldives",
+      "maldivesTitle": "TWO IF BY SEA",
+      "tuscanySubtitle": "A Romantic Celebration in Tuscany",
+      "tuscanyTitle": "THE TUSCAN WEDDING",
+      "parisSubtitle": "A Modern Story of Parisian Romance",
+      "parisTitle": "FLEURS DE PARIS",
+      "viewWedding": "VIEW THE WEDDING",
+      "previous": "Previous wedding",
+      "next": "Next wedding",
+      "goToWedding": "Go to wedding"
+    },
+    "testimonial": {
+      "eyebrow": "KIND WORDS",
+      "quoteStart": "Aurelle Studio’s style is inherently",
+      "quoteEmphasis": "feminine, dreamy, and romantic",
+      "quoteEnd": "—creating photographs that are not only inspiring and beautiful, but make their subjects look their absolute best.",
+      "name": "Carrie Goldberg",
+      "role": "Weddings & Travel Director, Harper’s Bazaar"
+    },
+    "approach": {
+      "eyebrow": "THE AURELLE APPROACH",
+      "titleFirst": "THE ART OF",
+      "titleSecond": "Storytelling",
+      "description": "We believe the most beautiful photographs are more than images. They are honest stories, meaningful moments, and memories captured with intention and artistry.",
+      "button": "DISCOVER OUR APPROACH"
+    },
+    "inquiry": {
+      "eyebrow": "WITH AURELLE STUDIO",
+      "titleFirst": "ONE-OF-A-KIND IMAGES,",
+      "titleSecond": "CAPTURED",
+      "titleEmphasis": "WITH SOUL.",
+      "description": "We’d love to hear more about your upcoming celebration. Let’s create something beautiful together.",
+      "button": "INQUIRE"
+    },
+    "instagram": {
+      "eyebrow": "STAY INSPIRED",
+      "titleFirst": "A LITTLE INSPIRATION,",
+      "titleSecond": "DELIVERED.",
+      "description": "Sign up for occasional notes from Aurelle Studio, featuring beautiful celebrations, inspiring places, and stories from behind the lens.",
+      "button": "GET IN TOUCH",
+      "socialEyebrow": "FOLLOW ALONG",
+      "socialTitle": "Find us on social",
+      "instagram": "INSTAGRAM",
+      "pinterest": "PINTEREST",
+      "followTitle": "LOVE STORIES, BEAUTIFULLY TOLD.",
+      "followSubtitle": "THE WORLD OF AURELLE STUDIO"
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "ABOUT"
+    },
+    "introduction": {
+      "eyebrow": "THE HEART OF AURELLE",
+      "heading": "More than\nbeautiful images.\nStories that stay.",
+      "paragraph1": "At Aurelle Studio, we believe the most meaningful photographs are the ones that make you feel something. The quiet gestures, the unexpected moments, and the details that might otherwise go unnoticed.",
+      "paragraph2": "Our approach brings together an editorial eye and an honest appreciation for real emotion. We create imagery that feels natural, graceful, and deeply personal — photographs made to be returned to, long after the day has passed."
+    },
+    "studio": {
+      "eyebrow": "ABOUT THE STUDIO",
+      "heading": "A way of seeing\nthe world.",
+      "paragraph1": "We are drawn to the beauty of places, the feeling of a moment, and the stories that unfold in between.",
+      "paragraph2": "At Aurelle Studio, photography is more than documenting a day. It is about noticing the fleeting details, preserving genuine emotion, and creating photographs that feel as meaningful years from now as they do today.",
+      "paragraph3": "Every celebration is different. Our approach is thoughtful, personal, and guided by the people and places that make each story uniquely their own."
+    },
+    "quote": {
+      "eyebrow": "OUR PHILOSOPHY",
+      "line1": "The most beautiful photographs",
+      "line2": "are the ones that bring us",
+      "line3": "back to how it felt.",
+      "signatureAlt": "Aurelle Studio signature",
+      "name": "AURELLE STUDIO"
+    }
+  },
+  "portfolio": {
+  "intro": {
+    "title": "OUR WORK",
+    "line1": "For a moment, time stands still—",
+    "line2": "a memory is captured,",
+    "line3": "a look is immortalized, and pure magic happens."
+  }
+}
+}

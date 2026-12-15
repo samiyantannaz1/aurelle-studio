@@ -1,26 +1,2803 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   GLOBAL
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: #ffffff;
+  --color-foreground: #24201e;
+  --color-accent: #b69b7d;
+  --color-muted: #f5f2ee;
+  --font-body: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ========================================
+   HOME PAGE — HERO SECTION
+======================================== */
+
+.home-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #1c1715;
+  color: #fff;
+}
+
+.home-hero__images,
+.home-hero__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.home-hero__slide {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.home-hero__slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.home-hero__top {
+  display: block;
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-hero__bottom {
+  display: none;
+}
+
+.home-hero__top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(20, 15, 13, 0.28);
+}
+
+.home-hero__content {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.home-hero__eyebrow {
+  margin-bottom: 24px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+.home-hero__content h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.home-hero__content h1 em {
+  font-weight: 400;
+}
+
+.home-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 38px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  transition: gap 0.3s ease;
+}
+
+.home-hero__link:hover {
+  gap: 24px;
+}
+
+.home-hero__counter {
+  position: absolute;
+  z-index: 3;
+  right: 40px;
+  bottom: 30px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.home-hero__counter span {
+  opacity: 0.6;
+}
+
+/* ========================================
+   SIGNATURE
+======================================== */
+
+.studio-intro__signature {
+  position: relative;
+  z-index: 2;
+  width: min(390px, 85%);
+  margin: -60px auto 25px;
+}
+
+.signature-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ========================================
+   MOBILE HERO IMAGE POSITIONS
+======================================== */
+
+@media screen and (max-width: 768px) {
+  .home-hero {
+    min-height: 100svh;
+  }
+
+  .home-hero__top img {
+    object-position: left center;
+  }
+
+  .home-hero__top img.hero-image-2,
+  .home-hero__top img.hero-image-3,
+  .home-hero__top img.hero-image-4,
+  .home-hero__top img.hero-image-9 {
+    object-position: right center;
+  }
+
+  .home-hero__top img.hero-image-7 {
+    object-position: center center;
+  }
+
+  .home-hero__content h1 {
+    font-size: clamp(46px, 12vw, 72px);
+  }
+
+  .home-hero__eyebrow {
+    font-size: 9px;
+  }
+
+  .home-hero__counter {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+/* ========================================
+   HOME PAGE — STUDIO INTRO
+======================================== */
+
+.studio-intro {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 110px 24px 100px;
+  background: #211d1b;
+  color: #f5f1eb;
+  text-align: center;
+  overflow: hidden;
+}
+
+.studio-intro__heading {
+  max-width: 1100px;
+  margin: 0 auto 55px;
+}
+
+.studio-intro__eyebrow {
+  margin: 0 0 30px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  font-weight: 400;
+}
+
+.studio-intro__heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5.2vw, 72px);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.studio-intro__in {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.48em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.studio-intro__gallery {
+  position: relative;
+  width: min(100%, 684px);
+  aspect-ratio: 684 / 759;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #302a26;
+}
+
+.studio-intro__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.3s ease-in-out;
+}
+
+.studio-intro__slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.studio-intro__slide img {
+  object-fit: cover;
+  object-position: center ;
+}
+
+.studio-intro__footer {
+  max-width: 650px;
+  margin: 55px auto 0;
+}
+
+.studio-intro__description {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+.studio-intro__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(245, 241, 235, 0.7);
+  color: #f5f1eb;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  transition: gap 0.3s ease;
+}
+
+.studio-intro__button:hover {
+  gap: 26px;
+}
+
+/* ========================================
+   HOME PAGE — VIDEO STATEMENT
+======================================== */
+
+.video-statement {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 200vh;
+  margin-top: -55vh;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.video-statement__sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.video-statement__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.video-statement__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(235, 226, 215, 0.13);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.video-statement__content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 1000px);
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-align: center;
+}
+
+.video-statement__content h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6.5vw, 88px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.035em;
+}
+
+.video-statement__and {
+  display: block;
+  margin: 12px 0 22px;
+  color: #c6a36b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.video-statement__content p {
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* ========================================
+   HOME PAGE — ABOUT SECTION
+======================================== */
+
+.home-about {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 100px 7% 130px;
+  margin-top: -55vh;
+  background: #f8f6f2;
+  color: #24201e;
+  overflow: hidden;
+}
+
+.home-about__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 3%;
+  max-width: 1350px;
+  margin: 0 auto;
+  min-height: 850px;
+}
+
+.home-about__image-top {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  align-self: center;
+  transform: translateY(150px);
+}
+
+.home-about__content {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-about__image-bottom {
+  grid-column: 3;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  align-self: center;
+  margin-bottom: 0;
+  transform: translateY(-150px);
+}
+
+.home-about__image-top,
+.home-about__image-bottom {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-about__image-top img,
+.home-about__image-bottom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-about__eyebrow {
+  margin: 0 0 28px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.home-about__intro {
+  max-width: 360px;
+  margin: 0 0 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.home-about__content h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 2.7vw, 39px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.home-about__and {
+  display: block;
+  margin-top: 18px;
+  color: #b69b7d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.home-about__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #24201e;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  transition: gap 0.3s ease;
+}
+
+.home-about__link:hover {
+  gap: 20px;
+}
+
+/* ========================================
+   MOBILE — INTRO, VIDEO AND ABOUT
+======================================== */
+
+@media screen and (max-width: 768px) {
+  .studio-intro {
+    padding: 75px 18px 70px;
+  }
+
+  .studio-intro__heading {
+    margin-bottom: 38px;
+  }
+
+  .studio-intro__eyebrow {
+    margin-bottom: 22px;
+    font-size: 9px;
+  }
+
+  .studio-intro__heading h2 {
+    font-size: clamp(27px, 7vw, 42px);
+    line-height: 1.2;
+  }
+
+  .studio-intro__gallery {
+    width: 100%;
+    aspect-ratio: 684 / 759;
+  }
+
+  .studio-intro__footer {
+    margin-top: 35px;
+  }
+
+  .studio-intro__description {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .studio-intro__button {
+    margin-top: 25px;
+  }
+
+  .video-statement {
+    height: 160vh;
+    margin-top: -30vh;
+  }
+
+  .video-statement__sticky {
+    min-height: 500px;
+  }
+
+  .video-statement__content {
+    width: 88%;
+  }
+
+  .video-statement__content h2 {
+    font-size: clamp(34px, 9vw, 54px);
+  }
+
+  .video-statement__and {
+    margin: 10px 0 18px;
+    font-size: 36px;
+  }
+
+  .video-statement__content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .home-about {
+    padding: 70px 22px;
+    margin-top: -30vh;
+  }
+
+  .home-about__inner {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .home-about__image-top {
+    width: 85%;
+    aspect-ratio: 3 / 4;
+    align-self: center;
+    transform: none;
+    order: 1;
+  }
+
+  .home-about__content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    order: 2;
+    transform: none;
+  }
+
+  .home-about__eyebrow {
+    margin-bottom: 25px;
+  }
+
+  .home-about__intro {
+    font-size: 17px;
+  }
+
+  .home-about__content h2 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+
+  .home-about__and {
+    font-size: 36px;
+  }
+
+  .home-about__image-bottom {
+    width: 85%;
+    aspect-ratio: 3 / 4;
+    align-self: center;
+    margin: 0;
+    transform: none;
+    order: 3;
+  }
+}
+
+/* ========================================
+   ABOUT PAGE — STATEMENT
+======================================== */
+
+.about-statement {
+  width: 100%;
+  padding: 150px 8%;
+  background: #f8f6f2;
+  color: #24201e;
+}
+
+.about-statement__inner {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.about-statement h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.about-statement h2 span:nth-child(2) {
+  margin-left: 12%;
+}
+
+.about-statement h2 .about-statement__accent {
+  margin-left: 24%;
+  color: #b69b7d;
+  font-style: italic;
+}
+
+.about-statement h2 span:nth-child(4) {
+  margin-left: 12%;
+}
+
+.about-statement h2 span:nth-child(5) {
+  margin-left: 24%;
+}
+
+@media screen and (max-width: 768px) {
+  .about-statement {
+    padding: 90px 7%;
+  }
+
+  .about-statement h2 {
+    font-size: clamp(42px, 11vw, 68px);
+    line-height: 1.15;
+  }
+
+  .about-statement h2 span:nth-child(2) {
+    margin-left: 5%;
+  }
+
+  .about-statement h2 .about-statement__accent {
+    margin-left: 10%;
+  }
+
+  .about-statement h2 span:nth-child(4) {
+    margin-left: 5%;
+  }
+
+  .about-statement h2 span:nth-child(5) {
+    margin-left: 10%;
+  }
+}
+
+/* ========================================
+   DISCOVER SECTION
+======================================== */
+
+.about-statement {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #24201e;
+  padding: 120px 5% 150px;
+  overflow: hidden;
+}
+
+.about-statement__inner {
+  position: relative;
+  max-width: 1450px;
+  min-height: 1050px;
+  margin: 0 auto;
+}
+
+.about-statement__image {
+  position: absolute;
+  overflow: hidden;
+}
+
+.about-statement__image img {
+  object-fit: cover;
+}
+
+.about-statement__image--left {
+  top: 0;
+  left: 2%;
+  width: 29%;
+  aspect-ratio: 3 / 4;
+  z-index: 1;
+}
+
+.about-statement__image--right {
+  top: 230px;
+  right: 1%;
+  width: 27%;
+  aspect-ratio: 3 / 4;
+  z-index: 1;
+}
+
+.about-statement__headline {
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  z-index: 2;
+}
+
+.about-statement__headline h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(55px, 7.5vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+
+.about-statement__headline h2 span:nth-child(2) {
+  margin-left: 12%;
+}
+
+.about-statement__headline h2 span:nth-child(3) {
+  margin-left: -5%;
+  font-style: italic;
+  color: #b69b7d;
+}
+
+.about-statement__headline h2 span:nth-child(4) {
+  margin-left: 10%;
+}
+
+.about-statement__headline h2 span:nth-child(5) {
+  margin-left: -3%;
+}
+
+.about-statement__description {
+  position: absolute;
+  top: 760px;
+  left: 2%;
+  width: 29%;
+  z-index: 3;
+}
+
+.about-statement__description p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.9;
+  font-weight: 400;
+  color: #514a45;
+}
+
+.about-statement__description em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #24201e;
+}
+
+@media screen and (max-width: 768px) {
+  .about-statement {
+    padding: 65px 5% 90px;
+  }
+
+  .about-statement__inner {
+    min-height: 850px;
+  }
+
+  .about-statement__image--left {
+    top: 0;
+    left: 0;
+    width: 43%;
+  }
+
+  .about-statement__image--right {
+    top: 170px;
+    right: 0;
+    width: 40%;
+  }
+
+  .about-statement__headline {
+    top: 145px;
+    width: 100%;
+  }
+
+  .about-statement__headline h2 {
+    font-size: clamp(36px, 9vw, 66px);
+    line-height: 1.05;
+  }
+
+  .about-statement__headline h2 span:nth-child(2) {
+    margin-left: 8%;
+  }
+
+  .about-statement__headline h2 span:nth-child(3) {
+    margin-left: 0;
+  }
+
+  .about-statement__headline h2 span:nth-child(4) {
+    margin-left: 8%;
+  }
+
+  .about-statement__headline h2 span:nth-child(5) {
+    margin-left: 0;
+  }
+
+  .about-statement__description {
+    top: 555px;
+    left: 0;
+    width: 47%;
+  }
+
+  .about-statement__description p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .about-statement__description em {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   VIDEO DIVIDER
+======================================== */
+
+.video-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 48vw, 680px);
+  overflow: hidden;
+  background: #24201e;
+}
+
+.video-divider__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media screen and (max-width: 768px) {
+  .video-divider {
+    height: 280px;
+  }
+}
+
+/* ========================================
+   HOME PORTFOLIO
+======================================== */
+
+.home-portfolio {
+  position: relative;
+  width: 100%;
+  padding: 130px 7% 140px;
+  background: #24201e;
+  color: #ffffff;
+}
+
+.home-portfolio__heading {
+  text-align: center;
+  margin: 0 auto 75px;
+}
+
+.home-portfolio__eyebrow {
+  margin: 0 0 18px;
+  color: #b69b7d;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+}
+
+.home-portfolio__heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 8vw, 108px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home-portfolio__top {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.home-portfolio__item,
+.home-portfolio__wide {
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.home-portfolio__image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #38312d;
+}
+
+.home-portfolio__image--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.home-portfolio__wide {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.home-portfolio__image--landscape {
+  aspect-ratio: 16 / 7;
+}
+
+.home-portfolio__image img {
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.home-portfolio__item:hover img,
+.home-portfolio__wide:hover img {
+  transform: scale(1.035);
+}
+
+.home-portfolio__image span {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+}
+
+.home-portfolio__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 55px;
+}
+
+.home-portfolio__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #b69b7d;
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.home-portfolio__button:hover {
+  color: #b69b7d;
+}
+
+.home-portfolio__button span {
+  font-size: 16px;
+}
+
+@media screen and (max-width: 768px) {
+  .home-portfolio {
+    padding: 85px 6% 95px;
+  }
+
+  .home-portfolio__heading {
+    margin-bottom: 45px;
+  }
+
+  .home-portfolio__heading h2 {
+    font-size: clamp(48px, 12vw, 70px);
+  }
+
+  .home-portfolio__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .home-portfolio__image--portrait {
+    aspect-ratio: 3 / 4;
+  }
+
+  .home-portfolio__image--landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-portfolio__image span {
+    font-size: clamp(16px, 4vw, 24px);
+    letter-spacing: 0.06em;
+  }
+
+  .home-portfolio__footer {
+    margin-top: 35px;
+  }
+}
+
+/* ========================================
+   HOME TESTIMONIAL
+======================================== */
+
+.home-testimonial {
+  position: relative;
+   direction: ltr;
+  width: 100%;
+  height: clamp(500px, 55vw, 760px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: #24201e;
+  background-image: url("/aurelle-studio/images/home/testimonial/aurelle-testimonial-n1.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #24201e;
+}
+
+.home-testimonial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.home-testimonial__content {
+  position: relative;
+  z-index: 2;
+  width: 42%;
+  max-width: 570px;
+  margin-left: 7%;
+  margin-right: 0;
+  padding: 80px 0;
+  direction: ltr;
+  text-align: left;
+}
+
+.home-testimonial__eyebrow {
+  margin: 0 0 30px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  font-weight: 500;
+}
+
+.home-testimonial__content blockquote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.home-testimonial__content blockquote em {
+  font-style: italic;
+}
+
+.home-testimonial__signature {
+  margin: 35px 0 8px;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(34px, 4vw, 52px);
+  font-style: italic;
+  line-height: 1.2;
+  color: #8a8580;
+}
+
+.home-testimonial__role {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 768px) {
+  .home-testimonial {
+    min-height: 560px;
+    height: auto;
+    background-position: center;
+  }
+
+  .home-testimonial::after {
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  .home-testimonial__content {
+    width: 88%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 65px 0;
+  }
+
+  .home-testimonial__eyebrow {
+    margin-bottom: 22px;
+    font-size: 10px;
+  }
+
+  .home-testimonial__content blockquote {
+    font-size: clamp(21px, 5.5vw, 28px);
+    line-height: 1.5;
+  }
+
+  .home-testimonial__signature {
+    margin-top: 28px;
+    font-size: 40px;
+  }
+
+  .home-testimonial__role {
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   FEATURED WEDDINGS
+======================================== */
+
+.featured-weddings {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  height: clamp(650px, 65vw, 900px);
+  margin: 90px 0;
+  overflow: hidden;
+  background: #f5f2ee;
+  isolation: isolate;
+}
+
+.featured-weddings__background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.featured-weddings__bg-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.featured-weddings__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 17, 15, 0.15),
+    rgba(20, 17, 15, 0.32) 50%,
+    rgba(20, 17, 15, 0.12)
+  );
+}
+
+.featured-weddings__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  padding: 0 7%;
+}
+
+.featured-weddings__image {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.featured-weddings__image--left {
+  left: 7%;
+  bottom: 0;
+  width: 28%;
+  height: 43%;
+}
+
+.featured-weddings__image--right {
+  right: 7%;
+  top: 0;
+  width: 24%;
+  height: 48%;
+}
+
+.featured-weddings__foreground-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.featured-weddings__content {
+  grid-column: 2;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 30px 10px;
+}
+
+.featured-weddings__text {
+  width: 100%;
+  max-width: 480px;
+}
+
+.featured-weddings__eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.featured-weddings__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.featured-weddings__title {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  margin-bottom: 38px;
+}
+
+.featured-weddings__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.featured-weddings__button:hover {
+  background: #fff;
+  color: #24201e;
+}
+
+.featured-weddings__button span {
+  font-size: 16px;
+}
+
+.featured-weddings__controls {
+  position: absolute;
+  z-index: 5;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: #fff;
+}
+
+.featured-weddings__controls > button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.featured-weddings__controls > button:hover {
+  opacity: 0.6;
+}
+
+.featured-weddings__pagination {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.featured-weddings__pagination button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.featured-weddings__pagination button.is-active {
+  background: #fff;
+  transform: scale(1.35);
+}
+
+@media (max-width: 768px) {
+  .featured-weddings {
+    height: 760px;
+    min-height: 760px;
+  }
+
+  .featured-weddings__inner {
+    display: block;
+    padding: 0 15px;
+  }
+
+  .featured-weddings__image--left {
+    left: 0;
+    bottom: 0;
+    width: 43%;
+    height: 34%;
+  }
+
+  .featured-weddings__image--right {
+    right: 0;
+    top: 0;
+    width: 35%;
+    height: 36%;
+  }
+
+  .featured-weddings__content {
+    position: absolute;
+    top: 34%;
+    left: 5%;
+    width: 90%;
+    padding: 20px 10px;
+  }
+
+  .featured-weddings__text {
+    padding: 20px 12px;
+    background: rgba(35, 29, 25, 0.42);
+    backdrop-filter: blur(3px);
+  }
+
+  .featured-weddings__eyebrow {
+    font-size: 9px;
+    margin-bottom: 16px;
+  }
+
+  .featured-weddings__subtitle {
+    font-size: 14px;
+  }
+
+  .featured-weddings__title {
+    font-size: clamp(27px, 7vw, 38px);
+    margin-bottom: 22px;
+  }
+
+  .featured-weddings__button {
+    padding: 11px 16px;
+    font-size: 9px;
+  }
+
+  .featured-weddings__controls {
+    bottom: 15px;
+  }
+}
+
+/* ========================================
+   HOME FEATURED WEDDINGS
+======================================== */
+
+.home-featured-weddings {
+  background: #f5f2ee;
+  padding-top: 140px;
+  padding-bottom: 140px;
+}
+
+.home-featured-weddings__heading {
+  text-align: center;
+  padding: 0 20px 55px;
+}
+
+.home-featured-weddings__heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: #24201e;
+}
+
+.home-featured-weddings__heading p {
+  margin: 14px 0 0;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #8a8178;
+}
+
+.featured-weddings {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .home-featured-weddings {
+    padding-top: 85px;
+    padding-bottom: 60px;
+  }
+
+  .home-featured-weddings__heading {
+    padding-bottom: 35px;
+  }
+
+  .home-featured-weddings__heading h2 {
+    font-size: 27px;
+    letter-spacing: 2px;
+  }
+
+  .home-featured-weddings__heading p {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ========================================
+   FEATURED WEDDINGS - IMAGE POSITION
+======================================== */
+
+.featured-weddings__background,
+.featured-weddings__overlay {
+  left: 3%;
+  right: 3%;
+}
+
+.featured-weddings__image--left {
+  bottom: 13%;
+}
+
+.featured-weddings__image--right {
+  top: 13%;
+}
+
+/* ========================================
+   HOME APPROACH SECTION
+======================================== */
+
+.home-approach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 900px;
+  overflow: hidden;
+  background: #687a7b;
+}
+
+.home-approach__image {
+  position: relative;
+  min-height: 650px;
+}
+
+.home-approach__photo {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.home-approach__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 10%;
+  background: #687a7b;
+  color: #ffffff;
+  text-align: center;
+}
+
+.home-approach__text {
+  width: 100%;
+  max-width: 490px;
+}
+
+.home-approach__eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.home-approach__title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.home-approach__title em {
+  font-weight: 400;
+  text-transform: none;
+}
+
+.home-approach__description {
+  max-width: 390px;
+  margin: 28px auto 34px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #ffffff;
+}
+
+.home-approach__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.home-approach__button:hover {
+  background: #ffffff;
+  color: #687a7b;
+}
+
+@media (max-width: 768px) {
+  .home-approach {
+    grid-template-columns: 1fr;
+  }
+
+  .home-approach__image {
+    min-height: 520px;
+  }
+
+  .home-approach__content {
+    min-height: 520px;
+    padding: 65px 25px;
+  }
+
+  .home-approach__title {
+    font-size: 48px;
+  }
+
+  .home-approach__description {
+    font-size: 14px;
+  }
+}
+
+/* ========================================
+   HOME INQUIRY VIDEO SECTION
+======================================== */
+
+.home-inquiry {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #24201e;
+  color: #fff;
+}
+
+.home-inquiry__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.home-inquiry__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 1;
+}
+
+.home-inquiry__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  padding: 100px 25px;
+  text-align: center;
+}
+
+.home-inquiry__eyebrow {
+  display: block;
+  margin-bottom: 25px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+.home-inquiry__title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.home-inquiry__title em {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.home-inquiry__description {
+  max-width: 570px;
+  margin: 30px auto 35px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.home-inquiry__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.home-inquiry__button:hover {
+  background: #fff;
+  color: #24201e;
+}
+
+@media (max-width: 768px) {
+  .home-inquiry {
+    min-height: 580px;
+  }
+
+  .home-inquiry__content {
+    padding: 80px 24px;
+  }
+
+  .home-inquiry__title {
+    font-size: clamp(32px, 8vw, 46px);
+  }
+
+  .home-inquiry__description {
+    font-size: 13px;
+    margin-top: 24px;
+  }
+}
+
+/* ========================================
+   HOME INSTAGRAM & NEWSLETTER
+======================================== */
+
+.home-instagram {
+  width: 100%;
+  padding: 110px 0 45px;
+  background: #f5f2ee;
+  color: #24201e;
+}
+
+.home-instagram__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 50px 85px;
+}
+
+.home-instagram__eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+}
+
+.home-instagram__title {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.home-instagram__title em {
+  font-weight: 400;
+}
+
+.home-instagram__description {
+  max-width: 470px;
+  margin: 25px 0 30px;
+  font-size: 13px;
+  line-height: 2;
+  color: #68615c;
+}
+
+.home-instagram__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 27px;
+  border: 1px solid #24201e;
+  color: #24201e;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.home-instagram__button:hover {
+  background: #24201e;
+  color: #fff;
+}
+
+.home-instagram__social {
+  align-self: center;
+  padding-left: 55px;
+  border-left: 1px solid #d8d1ca;
+}
+
+.home-instagram__social h3 {
+  margin: 0 0 28px;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.home-instagram__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.home-instagram__social-links a {
+  color: #24201e;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  border-bottom: 1px solid #b69b7d;
+  padding-bottom: 7px;
+}
+
+/* INSTAGRAM GALLERY — DESKTOP */
+
+.home-instagram__gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: auto;
+  margin-left: 200px;
+  margin-right: 200px;
+  padding: 0;
+}
+
+.home-instagram__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.home-instagram__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.home-instagram__image:hover img {
+  transform: scale(1.05);
+}
+
+/* FOLLOW TEXT */
+
+.home-instagram__follow {
+  padding: 35px 20px 0;
+  text-align: center;
+}
+
+.home-instagram__follow span {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.home-instagram__follow p {
+  margin: 10px 0 0;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #8a8179;
+}
+
+/* ========================================
+   HOME INSTAGRAM — MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+  .home-instagram {
+    padding-top: 75px;
+  }
+
+  .home-instagram__top {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 0 25px 55px;
+  }
+
+  .home-instagram__social {
+    padding: 35px 0 0;
+    border-left: none;
+    border-top: 1px solid #d8d1ca;
+  }
+
+  .home-instagram__gallery {
+    margin-left: 15px;
+    margin-right: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .home-instagram__image:last-child {
+    display: none;
+  }
+
+  .home-instagram__follow {
+    padding-top: 30px;
+  }
+}
+
+/* ========================================
+   FIX - FEATURED WEDDINGS IMAGE LAYERS
+======================================== */
+
+.featured-weddings {
+  position: relative;
+  isolation: isolate;
+  background: #f5f2ee;
+}
+
+.featured-weddings__background {
+  z-index: 0;
+}
+
+.featured-weddings__overlay {
+  z-index: 1;
+}
+
+.featured-weddings__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.featured-weddings__controls {
+  z-index: 5;
+}
+
+/* AURELLE — TALLER HOMEPAGE HERO */
+.home-hero {
+  min-height: clamp(900px, 130svh, 1400px);
+}
+
+@media screen and (max-width: 768px) {
+  .home-hero {
+    min-height: clamp(680px, 110svh, 900px);
+  }
+}
+
+/* ========================================
+   AURELLE — ABOUT HERO
+======================================== */
+
+.about-hero {
+  position: relative;
+  width: 100%;
+  padding-bottom: 180px;
+}
+
+.about-hero__video {
+  position: relative;
+  width: 100%;
+  height: clamp(650px, 90svh, 1050px);
+  overflow: hidden;
+  background: #24201e;
+}
+
+.about-hero__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 16, 14, 0.28);
+}
+
+.about-hero__video h1 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.about-hero__portrait {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom:100px;
+  transform: translate(-50%, 0);
+  width: min(320px, 72vw);
+  height: 430px;
+  overflow: hidden;
+  background: #f5f2ee;
+}
+
+.about-hero__portrait img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding-bottom: 130px;
+  }
+
+  .about-hero__video {
+    height: 72svh;
+    min-height: 520px;
+  }
+
+  .about-hero__video h1 {
+    font-size: clamp(3.5rem, 16vw, 7rem);
+    letter-spacing: 0.1em;
+  }
+
+  .about-hero__portrait {
+    width: 68vw;
+    height: 340px;
+  }
+}
+
+/* ========================================
+   AURELLE — ABOUT INTRODUCTION
+======================================== */
+
+.about-introduction {
+  position: relative;
+  padding: 100px 7vw 170px;
+  background: #fff;
+}
+
+/* CENTERED HEADING */
+
+.about-introduction__heading {
+  max-width: 850px;
+  margin:-150px auto 100px;
+  text-align: center;
+}
+
+.about-introduction__eyebrow {
+  margin: 0 0 30px;
+  color: #b69b7d;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.about-introduction__heading h2 {
+  margin: 0;
+  color: #24201e;
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.about-introduction__heading h2 em {
+  color: #b69b7d;
+  font-family: var(--font-italianno), cursive;
+  font-size: 1.15em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* IMAGE LEFT — TEXT RIGHT */
+
+.about-introduction__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(60px, 10vw, 160px);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.about-introduction__image {
+  position: relative;
+  width: 100%;
+  background: #f5f2ee;
+}
+
+.about-introduction__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.about-introduction__content {
+  max-width: 590px;
+  padding: 30px 0;
+}
+
+.about-introduction__text {
+  max-width: 460px;
+  margin-left: auto;
+}
+
+.about-introduction__text p {
+  margin: 0 0 22px;
+  color: #6f6862;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.1;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .about-introduction {
+    padding: 80px 7vw 110px;
+  }
+
+  .about-introduction__heading {
+    margin-bottom: 55px;
+  }
+
+  .about-introduction__heading h2 {
+    font-size: clamp(2.8rem, 12vw, 4.5rem);
+  }
+
+  .about-introduction__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-introduction__image {
+    width: 88%;
+  }
+
+  .about-introduction__content {
+    padding: 0;
+  }
+
+  .about-introduction__text {
+    margin-left: 0;
+  }
+
+  .about-introduction__text p {
+    font-size: 13px;
+  }
+}
+/* ========================================
+   AURELLE — ABOUT STUDIO
+======================================== */
+
+.about-studio {
+  position: relative;
+  padding: 160px 6vw 180px;
+  background: #f5f2ee;
+}
+
+.about-studio__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.1fr 0.85fr;
+  align-items: center;
+  gap: clamp(35px, 5vw, 85px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.about-studio__image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #e8e2da;
+}
+
+.about-studio__image img {
+  object-fit: cover;
+}
+
+.about-studio__image--left {
+  aspect-ratio: 0.76;
+  transform: translateY(-65px);
+}
+
+.about-studio__image--right {
+  aspect-ratio: 0.78;
+  transform: translateY(75px);
+}
+
+.about-studio__content {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-studio__eyebrow {
+  margin: 0 0 30px;
+  color: #b69b7d;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.about-studio__content h2 {
+  margin: 0 0 38px;
+  color: #24201e;
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.about-studio__content h2 em {
+  color: #b69b7d;
+  font-family: var(--font-italianno), cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+.about-studio__content > p:not(.about-studio__eyebrow) {
+  margin: 0 0 22px;
+  color: #6f6862;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .about-studio {
+    padding: 100px 7vw 120px;
+  }
+
+  .about-studio__inner {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-studio__image--left,
+  .about-studio__image--right {
+    width: 85%;
+    transform: none;
+  }
+
+  .about-studio__image--right {
+    margin-left: auto;
+  }
+
+  .about-studio__content {
+    max-width: 600px;
+    padding: 20px 0;
+  }
+}
+
+/* ========================================
+   AURELLE — ABOUT QUOTE
+======================================== */
+
+.about-quote {
+  padding: 180px 7vw 170px;
+  background: #fff;
+  text-align: center;
+}
+
+.about-quote__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-quote__eyebrow {
+  margin: 0 0 45px;
+  color: #b69b7d;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.about-quote blockquote {
+  margin: 0;
+  color: #24201e;
+  font-size: clamp(2.5rem, 5.5vw, 5.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.about-quote blockquote em {
+  color: #b69b7d;
+  font-family: var(--font-italianno), cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.about-quote__signature {
+  display: flex;
+  justify-content: center;
+  margin: 55px auto 18px;
+}
+
+.about-quote__signature img {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+.about-quote__name {
+  margin: 0;
+  color: #8b8178;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .about-quote {
+    padding: 110px 6vw 120px;
+  }
+
+  .about-quote__eyebrow {
+    margin-bottom: 32px;
+  }
+
+  .about-quote blockquote {
+    font-size: clamp(2.2rem, 9vw, 3.8rem);
+  }
+
+  .about-quote blockquote br {
+    display: none;
+  }
+
+  .about-quote__signature {
+    margin-top: 40px;
+  }
+}
+
+
+
+/* ========================================
+   AURELLE — SITE FOOTER
+======================================== */
+
+.site-footer {
+  padding: 55px 7vw 35px;
+  background: #24201e;
+  color: #fff;
+}
+
+.site-footer__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.site-footer__brand {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 0.28em;
+  font-weight: 400;
+}
+
+.site-footer__credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  color: #c5bbb1;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.site-footer__credit a {
+  color: #b69b7d;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.site-footer__credit a:hover {
+  color: #fff;
+}
+
+.site-footer__copyright {
+  margin: 12px 0 0;
+  color: #8f8780;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 45px 6vw 30px;
+  }
+
+  .site-footer__brand {
+    font-size: 14px;
+  }
+
+  .site-footer__credit {
+    font-size: 10px;
+  }
+}
+
+
+
+/* ========================================
+   AURELLE — CONTACT HERO
+======================================== */
+
+.contact-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(650px, 90svh, 1000px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #24201e;
+}
+
+
+.contact-hero {
+  min-height: 120svh;
+  height: 120svh;
+}
+
+
+.contact-hero__image img {
+  object-fit: cover;
+  object-position: center;
+
+}
+
+.contact-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 20, 17, 0.38);
+}
+
+.contact-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 100px 25px;
+  color: #fff;
+  text-align: center;
+}
+
+.contact-hero__eyebrow {
+  margin: 0 0 30px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  line-height: 2;
+}
+
+.contact-hero__content h1 {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.contact-hero__description {
+  max-width: 520px;
+  margin: 30px auto 0;
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-hero--fa .contact-hero__eyebrow {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.contact-hero--fa .contact-hero__content h1 {
+  letter-spacing: 0;
+  font-size: clamp(3rem, 9vw, 6rem);
+}
+
+.contact-hero--fa .contact-hero__description {
+  direction: rtl;
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    min-height: 72svh;
+  }
+
+  .contact-hero__content h1 {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+  }
+
+  .contact-hero__description {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   AURELLE — CONTACT FORM
+======================================== */
+
+.contact-form-section {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(50px, 9vw, 150px);
+  padding: 150px clamp(25px, 9vw, 140px);
+  background: #f5f2ee;
+  color: #24201e;
+}
+
+.contact-form-section__intro {
+  padding-top: 25px;
+}
+
+.contact-form-section__eyebrow {
+  margin-bottom: 30px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+
+.contact-form-section__intro h2 {
+  max-width: 480px;
+  margin: 0;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.contact-form-section__intro > p:not(.contact-form-section__eyebrow) {
+  max-width: 390px;
+  margin-top: 30px;
+  font-size: 14px;
+  line-height: 2;
+  color: #77706a;
+}
+
+.contact-form-section__details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 70px;
+}
+
+.contact-form-section__details span {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: #99836e;
+}
+
+.contact-form-section__details a {
+  width: fit-content;
+  color: #24201e;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-form__field label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #81776e;
+}
+
+.contact-form__field input,
+.contact-form__field select,
+.contact-form__field textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #cfc7be;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #24201e;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.contact-form__field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.contact-form__field input:focus,
+.contact-form__field select:focus,
+.contact-form__field textarea:focus {
+  border-bottom-color: #99836e;
+}
+
+.contact-form__submit {
+  width: fit-content;
+  min-width: 210px;
+  padding: 19px 30px;
+  border: 1px solid #24201e;
+  background: #24201e;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.contact-form__submit:hover {
+  background: transparent;
+  color: #24201e;
+}
+
+.contact-form-success {
+  font-size: 18px;
+  line-height: 2;
+}
+
+.contact-form-section:has(.contact-form-section__intro) {
+  direction: ltr;
+}
+
+.contact-form-section:has(.contact-form-section__intro) .contact-form-section__intro {
+  direction: ltr;
+}
+
+@media (max-width: 768px) {
+  .contact-form-section {
+    grid-template-columns: 1fr;
+    gap: 65px;
+    padding: 90px 25px;
+  }
+
+  .contact-form-section__details {
+    margin-top: 40px;
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+  }
+}
+
+/* Persian layout */
+.contact-hero--fa ~ .contact-form-section {
+  direction: rtl;
+}
+
+.contact-form-section:has(.contact-form-section__intro) .contact-form-section__eyebrow {
+  letter-spacing: 0;
+}
+
+
+/* ========================================
+   AURELLE — CONTACT CLOSING
+======================================== */
+
+.contact-closing {
+  padding: 130px 8vw 150px;
+  background: #fff;
+  color: #24201e;
+}
+
+.contact-closing__heading {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.contact-closing__heading p {
+  margin-bottom: 25px;
+  color: #a18b75;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+}
+
+.contact-closing__heading h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.contact-closing__images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.contact-closing__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-closing__image--one {
+  aspect-ratio: 4 / 5;
+}
+
+.contact-closing__image--two {
+  aspect-ratio: 4 / 5;
+  margin-top: 100px;
+}
+
+.contact-closing__image img {
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .contact-closing {
+    padding: 90px 25px;
+  }
+
+  .contact-closing__heading {
+    margin-bottom: 50px;
+  }
+
+  .contact-closing__images {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .contact-closing__image--two {
+    margin-top: 0;
+  }
+}
+
+.mobile-menu-link {
+  display: block;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: font-size 0.3s ease, transform 0.3s ease, letter-spacing 0.3s ease;
+}
+
+/* English - default script font */
+.mobile-menu-link--english {
+  font-family: var(--font-italianno), cursive;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* English - font changes on hover, focus and touch */
+.mobile-menu-link--english:hover {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 58px !important;
+  letter-spacing: 0.08em;
+  transform: scale(1.04);
+}
+/* Persian */
+.mobile-menu-link--persian {
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  line-height: 1.8;
+}
+
+.mobile-menu-link--persian:hover,
+.mobile-menu-link--persian:focus,
+.mobile-menu-link--persian:active {
+  font-size: 36px;
 }
