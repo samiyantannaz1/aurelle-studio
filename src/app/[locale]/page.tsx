@@ -18,7 +18,7 @@ import HomeInstagram from "@/components/home/HomeInstagram";
 const heroImages = Array.from(
   { length: 9 },
   (_, index) =>
-    `/aurelle-studio/images/home/hero/aurelle-hero-${index + 1}.${index === 8 ? "jpg" : "png"}`
+    `/aurelle-studio/images/home/hero/aurelle-hero-${index + 1}.webp`
 );
 
 export default function Home() {
