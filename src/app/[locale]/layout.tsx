@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 
+import PageMotion from "@/components/motion/PageMotion";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { routing } from "@/i18n/routing";
@@ -52,6 +53,8 @@ export default async function LocaleLayout({
     <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       <body className={italianno.variable}>
         <NextIntlClientProvider messages={messages}>
+          <PageMotion />
+
           <Suspense fallback={null}>
             <Header />
           </Suspense>

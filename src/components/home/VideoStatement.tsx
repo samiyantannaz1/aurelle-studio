@@ -1,7 +1,10 @@
 
+
+
 "use client";
 
 import { useTranslations } from "next-intl";
+import LazyVideo from "@/components/motion/LazyVideo";
 
 export default function VideoStatement() {
   const t = useTranslations("home.videoStatement");
@@ -9,16 +12,10 @@ export default function VideoStatement() {
   return (
     <section className="video-statement">
       <div className="video-statement__sticky">
-        <video
+        <LazyVideo
           className="video-statement__background"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source src="/aurelle-studio/videos/studio-background.mp4" type="video/mp4" />
-        </video>
+          src="/aurelle-studio/videos/studio-background.mp4"
+        />
 
         <div className="video-statement__overlay" />
 

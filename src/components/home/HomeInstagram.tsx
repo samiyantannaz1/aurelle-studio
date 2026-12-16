@@ -1,4 +1,5 @@
 
+
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
@@ -17,46 +18,85 @@ export default function HomeInstagram() {
   return (
     <section className="home-instagram">
       <div className="home-instagram__top">
+
         <div className="home-instagram__newsletter">
-          <span className="home-instagram__eyebrow">
+
+          <span
+            className="home-instagram__eyebrow"
+            data-reveal="fade"
+          >
             {t("eyebrow")}
           </span>
 
-          <h2 className="home-instagram__title">
+          <h2
+            className="home-instagram__title"
+            data-reveal
+            data-reveal-delay="1"
+          >
             {t("titleFirst")}
             <br />
             <em>{t("titleSecond")}</em>
           </h2>
 
-          <p className="home-instagram__description">
+          <p
+            className="home-instagram__description"
+            data-reveal
+            data-reveal-delay="2"
+          >
             {t("description")}
           </p>
 
           <Link
             href="/contact"
             className="home-instagram__button"
+            data-reveal
+            data-reveal-delay="3"
           >
             {t("button")}
           </Link>
+
         </div>
 
         <div className="home-instagram__social">
-          <span className="home-instagram__eyebrow">
+
+          <span
+            className="home-instagram__eyebrow"
+            data-reveal="fade"
+          >
             {t("socialEyebrow")}
           </span>
 
-          <h3>{t("socialTitle")}</h3>
+          <h3
+            data-reveal
+            data-reveal-delay="1"
+          >
+            {t("socialTitle")}
+          </h3>
 
-          <div className="home-instagram__social-links">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+          <div
+            className="home-instagram__social-links"
+            data-reveal
+            data-reveal-delay="2"
+          >
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
               {t("instagram")}
             </a>
 
-            <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.pinterest.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
               {t("pinterest")}
             </a>
           </div>
+
         </div>
+
       </div>
 
       <div className="home-instagram__gallery">
@@ -64,6 +104,8 @@ export default function HomeInstagram() {
           <div
             className="home-instagram__image"
             key={src}
+            data-reveal="fade"
+            data-reveal-delay={String(index + 1)}
           >
             <Image
               src={src}
@@ -76,9 +118,20 @@ export default function HomeInstagram() {
       </div>
 
       <div className="home-instagram__follow">
-        <span>{t("followTitle")}</span>
-        <p>{t("followSubtitle")}</p>
+
+        <span data-reveal>
+          {t("followTitle")}
+        </span>
+
+        <p
+          data-reveal
+          data-reveal-delay="1"
+        >
+          {t("followSubtitle")}
+        </p>
+
       </div>
+
     </section>
   );
 }

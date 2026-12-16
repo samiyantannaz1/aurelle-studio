@@ -13,7 +13,10 @@ export default function HomeAbout() {
       <div className="home-about__inner">
 
         {/* TOP RIGHT IMAGE */}
-        <div className="home-about__image-top">
+        <div
+          className="home-about__image-top"
+          data-reveal="fade"
+        >
           <Image
             src="/aurelle-studio/images/home/about/aurelle-about-n1.webp"
             alt="Aurelle Studio portrait photography"
@@ -24,7 +27,10 @@ export default function HomeAbout() {
         </div>
 
         {/* ABOUT TEXT */}
-        <div className="home-about__content">
+        <div
+          className="home-about__content"
+          data-reveal
+        >
           <p className="home-about__eyebrow">{t("eyebrow")}</p>
 
           <p className="home-about__intro">{t("intro")}</p>
@@ -41,12 +47,16 @@ export default function HomeAbout() {
 
           <Link href="/about" className="home-about__link">
             {t("button")}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">â†—</span>
           </Link>
         </div>
 
         {/* BOTTOM LEFT IMAGE */}
-        <div className="home-about__image-bottom">
+        <div
+          className="home-about__image-bottom"
+          data-reveal="fade"
+          data-reveal-delay="1"
+        >
           <Image
             src="/aurelle-studio/images/home/about/aurelle-about-n2.webp"
             alt="Aurelle Studio editorial photography"

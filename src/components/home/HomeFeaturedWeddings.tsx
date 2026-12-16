@@ -63,8 +63,13 @@ export default function HomeFeaturedWeddings() {
 
       {/* Section Heading */}
       <div className="home-featured-weddings__heading">
-        <h2>{t("heading")}</h2>
-        <p>{t("description")}</p>
+        <h2 data-reveal>
+          {t("heading")}
+        </h2>
+
+        <p data-reveal data-reveal-delay="1">
+          {t("description")}
+        </p>
       </div>
 
       {/* Wedding Slider */}

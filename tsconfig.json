@@ -36,9 +36,10 @@
                     ".next/dev/types/**/*.ts",
                     "**/*.mts"
                 ],
-    "exclude":  [
-                    "node_modules",
-                    "migration-backup-20261213",
-                    ".next"
-                ]
+  "exclude": [
+  "node_modules",
+  "migration-backup-20261213",
+  "source-backup-before-webp",
+  ".next"
+]
 }
